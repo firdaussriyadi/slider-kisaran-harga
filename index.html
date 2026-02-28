@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slider Harga - GeeksForGeeks</title>
+    <style>
+        /* Reset margin dan padding untuk semua elemen */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Styling untuk body */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #ffffff;
+            flex-direction: column;
+        }
+
+        /* Container utama */
+        .main {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            transition: transform 0.2s;
+            width: 600px;
+        }
+
+        /* Efek hover pada container utama */
+        .main:hover {
+            transform: scale(1.05);
+        }
+
+        /* Styling untuk judul GeeksForGeeks */
+        /* .gfg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: #01940b;
+        } */
+
+        /* Wrapper untuk slider dan input */
+        .custom-wrapper {
+            margin: 0;
+            width: 70%;
+            padding: 0px 25px 40px;
+            position: relative;
+            left: 63px;
+        }
+
+        /* Styling untuk judul proyek */
+        .header h2 {
+            font-size: 30px;
+            color: #01940b;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Container untuk input harga */
+        .price-input-container {
+            width: 100%;
+        }
+
+        /* Styling untuk field harga */
+        .price-input .price-field {
+            display: flex;
+            margin-bottom: 22px;
+        }
+
+        /* Styling untuk label harga */
+        .price-field span {
+            margin-right: 10px;
+            margin-top: 6px;
+            font-size: 17px;
+        }
+
+        /* Styling untuk input angka */
+        .price-field input {
+            flex: 1;
+            height: 35px;
+            font-size: 15px;
+            font-family: "DM Sans", sans-serif;
+            border-radius: 9px;
+            text-align: center;
+            border: 0px;
+            background: #e4e4e4;
+        }
+
+        /* Styling untuk container input harga */
+        .price-input {
+            width: 100%;
+            font-size: 19px;
+            color: #555;
+        }
+
+        /* Menghilangkan spinner pada input number */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Styling untuk slider track */
+        .slider {
+            width: 100%;
+            height: 6px;
+            position: relative;
+            background: #e4e4e4;
+            border-radius: 5px;
+        }
+
+        /* Styling untuk slider progress (warna hijau) */
+        .slider .price-slider {
+            height: 100%;
+            left: 25%;
+            right: 15%;
+            position: absolute;
+            border-radius: 5px;
+            background: #01940b;
+        }
+
+        /* Container untuk input range */
+        .range-input {
+            position: relative;
+        }
+
+        /* Styling untuk input range */
+        .range-input input {
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            background: none;
+            top: -5px;
+            pointer-events: none;
+            cursor: pointer;
+            -webkit-appearance: none;
+        }
+
+        /* Styling untuk thumb slider */
+        input[type="range"]::-webkit-slider-thumb {
+            height: 18px;
+            width: 18px;
+            border-radius: 70%;
+            background: #555;
+            pointer-events: auto;
+            -webkit-appearance: none;
+        }
+
+        /* Responsive design untuk layar kecil */
+        @media screen and (max-width: 768px) {
+            .main {
+                width: 80%;
+                margin-right: 5px;
+            }
+
+            .custom-wrapper {
+                width: 100%;
+                left: 0;
+                padding: 0 10px;
+            }
+
+            .projtitle {
+                width: 100%;
+                position: relative;
+                right: 26px;
+            }
+
+            .price-input {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .price-field {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Container utama -->
+    <div class="main">
+        <!-- Judul GeeksForGeeks -->
+        <!-- <div class="gfg">
+            <p>dausCorp</p>
+        </div> -->
+        
+        <!-- Container untuk slider harga -->
+        <div class="custom-wrapper">
+            <!-- Header dengan judul proyek -->
+            <div class="header">
+                <h2 class="projtitle">Slider Range Harga</h2>
+            </div>
+            
+            <!-- Container untuk input harga -->
+            <div class="price-input-container">
+                <div class="price-input">
+                    <!-- Input harga minimum -->
+                    <div class="price-field">
+                        <span>Harga Minimum</span>
+                        <input type="number" class="min-input" value="2500">
+                    </div>
+                    <!-- Input harga maksimum -->
+                    <div class="price-field">
+                        <span>Harga Maksimum</span>
+                        <input type="number" class="max-input" value="8500">
+                    </div>
+                </div>
+                
+                <!-- Slider progress -->
+                <div class="slider">
+                    <div class="price-slider"></div>
+                </div>
+            </div>
+
+            <!-- Input range untuk slider -->
+            <div class="range-input">
+                <input type="range" class="min-range" min="0" max="10000" value="2500" step="1">
+                <input type="range" class="max-range" min="0" max="10000" value="8500" step="1">
+            </div>
+        </div>
+    </div>
+
+    <script>
+  // [1] INISIALISASI ELEMEN DAN KONSTANTA
+  // Mengambil elemen slider visual untuk menampilkan range yang dipilih
+  const sliderHarga = document.querySelector(".slider .price-slider");
+  // Mengambil semua input range (biasanya ada dua: min dan max)
+  const inputRange = document.querySelectorAll(".range-input input");
+  // Mengambil semua input harga dalam bentuk teks
+  const inputHarga = document.querySelectorAll(".price-input input");
+  // Selisih minimum yang harus dijaga antara harga min dan max
+  const selisihMinimum = 500; // Selisih minimal mutlak 500
+  // Batas maksimum harga yang diperbolehkan
+  const maxHarga = 10000; // Batas maksimum harga
+
+  // [2] FUNGSI UTAMA UNTUK UPDATE NILAI
+  // Fungsi ini akan dipanggil setiap kali ada perubahan nilai
+  // Parameter source menunjukkan sumber perubahan ('min', 'max', atau 'init')
+  function updateValues(source) {
+    // Parse nilai terkini dari input teks
+    // Jika nilai tidak valid (NaN), gunakan 0 untuk min atau maxHarga untuk max
+    let hargaMin = parseInt(inputHarga[0].value) || 0;
+    let hargaMax = parseInt(inputHarga[1].value) || maxHarga;
+    
+    // [3] VALIDASI HARGA MINIMAL 0 DAN MAKSIMAL 10000
+    // Jika harga min kurang dari 0, set ke 0
+    if (hargaMin < 0) {
+      hargaMin = 0;
+      inputHarga[0].value = 0; // Update nilai di input teks
+    }
+    // Jika harga max lebih dari batas maksimum
+    if (hargaMax > maxHarga) {
+      hargaMax = maxHarga; // maka maxHarga diinput ke hargaMax
+      inputHarga[1].value = maxHarga; // Update nilai di input teks
+    }
+
+    // [4] PASTIKAN SELISIH MINIMUM 500
+    // Jika selisih antara max dan min kurang dari selisih minimum
+    if (hargaMax - hargaMin < selisihMinimum) {
+      // Jika perubahan berasal dari input min
+      if (source === 'min') {
+        // Atur harga min menjadi harga max - selisihMinimum
+        // Math.max (0, 5) artinya mengambil nilai terbesar diantara 0 dan 5
+        hargaMin = Math.max(0, hargaMax - selisihMinimum); //nerapin math.max, disini
+        inputHarga[0].value = hargaMin; // Update nilai di input teks
+      } 
+      // Jika perubahan berasal dari input max
+      else {
+        // Atur harga max menjadi harga min + selisihMinimum
+        //math.min untuk milih angka yg paling minimal dari beberapa angka
+        // Math.min digunakan agar angka yang terpilih tidak melebihi maxHarga
+        hargaMax = Math.min(maxHarga, hargaMin + selisihMinimum);
+        inputHarga[1].value = hargaMax; // Update nilai di input teks
+      }
+    }
+
+//     PENJELASAN NO 4 DENGAN SIMULASI
+//     Kasus 1: Perubahan dari slider min (source = 'min')
+
+// Misal:
+
+// hargaMax = 1000
+
+// hargaMin = 800 (diubah user)
+
+// selisihMinimum = 500
+
+// maxHarga = 10000
+
+// Logika:
+
+// Cek selisih: 1000 - 800 = 200 (< 500) → masuk if
+
+// Karena source = 'min':
+
+// Hitung: hargaMax - selisihMinimum = 1000 - 500 = 500
+
+// Math.max(0, 500) → pilih 500 (karena > 0)
+
+// Hasil akhir: hargaMin = 500
+//SIMPELNYA, HARGA MIN YANG GESER 500 MENUJU HARGA MAX (GESER MENUJU MIN ATAU  HMAX - 500)
+
+
+// Kasus 2: Perubahan dari slider max (source = 'max')
+
+// Misal:
+
+// hargaMin = 3000
+
+// hargaMax = 3200 (diubah user)
+
+// selisihMinimum = 500
+
+// maxHarga = 10000
+
+// Logika:
+
+// Cek selisih: 3200 - 3000 = 200 (< 500) → masuk if
+
+// Karena source = 'max':
+
+// Hitung: hargaMin + selisihMinimum = 3000 + 500 = 3500
+
+// Math.min(10000, 3500) → pilih 3500 (karena < 10000)
+
+// Hasil akhir: hargaMax = 3500
+//SIMPELNYA, HARGA MAX YANG GESER 500 DARI HARGA MIN (GESER MENUJU MAKS ATAU HMIN + 500)
+
+
+
+
+    // [5] UPDATE SLIDER DAN PROGRESS BAR
+    // Syncronisasi nilai slider dengan nilai input teks
+    inputRange[0].value = hargaMin;
+    inputRange[1].value = hargaMax;
+    
+    // Hitung persentase posisi untuk progress bar
+    // Posisi kiri progress bar berdasarkan persentase harga min
+    const percentMin = (hargaMin / maxHarga) * 100;
+    // Posisi kanan progress bar berdasarkan persentase harga max
+    const percentMax = 100 - (hargaMax / maxHarga) * 100;
+    
+    // Update tampilan visual progress bar
+    sliderHarga.style.left = `${percentMin}%`;
+    sliderHarga.style.right = `${percentMax}%`;
+  }
+
+  // [6] EVENT LISTENERS UNTUK INPUT TEKS
+  // Tambahkan event listener untuk input min
+  inputHarga[0].addEventListener("input", () => updateValues('min'));
+  // Tambahkan event listener untuk input max
+  inputHarga[1].addEventListener("input", () => updateValues('max'));
+
+  // [7] EVENT LISTENERS UNTUK SLIDER
+  // Tambahkan event listener untuk slider min
+  inputRange[0].addEventListener("input", () => {
+    // Sync input teks min dengan nilai slider min
+    inputHarga[0].value = inputRange[0].value;
+    // Panggil updateValues dengan sumber 'min'
+    updateValues('min');
+  });
+  
+  // Tambahkan event listener untuk slider max
+  inputRange[1].addEventListener("input", () => {
+    // Sync input teks max dengan nilai slider max
+    inputHarga[1].value = inputRange[1].value;
+    // Panggil updateValues dengan sumber 'max'
+    updateValues('max');
+  });
+
+  // [8] INISIALISASI AWAL
+  // Set nilai default saat halaman pertama kali dimuat
+  inputHarga[0].value = 0; // Harga min default 0
+  inputHarga[1].value = maxHarga; // Harga max default 10000
+  // Panggil updateValues dengan sumber 'init' untuk inisialisasi
+  updateValues('init');
+
+//   init adalah parameter yang menandakan bahwa pemanggilan updateValues dilakukan saat inisialisasi awal (saat halaman pertama kali dimuat). init dipakai hanya saat pertama kali load
+
+// Saat halaman baru dibuka, kode panggil updateValues('init') untuk set default.
+// Saat user geser slider kiri, panggil updateValues('min').
+// Saat user geser slider kanan, panggil updateValues('max').
+// init hanya sekali dipakai, min/max dipakai saat interaksi user.
+
+</script>
+
+</body>
+</html>
